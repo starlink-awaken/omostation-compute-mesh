@@ -1,38 +1,56 @@
+---
+type: ssot
+owner: governance-team
+last_updated: 2026-12-16
+last-reviewed: 2026-12-16
+lifecycle: entry
+status: active
+---
+
 # AGENTS.md — Compute Mesh
 
-> eCOS v5 算力网格 · 计算发现 + 资源聚合 + 任务调度 + Worker 生命周期
+> eCOS 算力网格 —— 算力发现 / 聚合 / 调度 / Worker 管理
 
-## Quick Commands
+## Role
 
-```bash
-cd projects/compute-mesh
-uv run pytest tests/ -q
-uv run ruff check src/
-```
+- Layer: L2
+- Stack: Python / uv / pytest
+- Responsibility: eCOS 算力网格 —— 算力发现 / 聚合 / 调度 / Worker 管理
 
-## Architecture
+## Before Editing
 
-L1 运行时基础设施的算力抽象层：
+1. Read this file and [`CLAUDE.md`](CLAUDE.md) when it exists.
+2. Check `git status --short` inside this project and at the workspace root.
+3. Read the specific source or tests you are about to change.
+4. Prefer project-local commands and targeted tests.
 
-```
-L3 cockpit        ── 统一入口
-L1 runtime        ── 运行时调度
-L1 compute-mesh   ── 算力网格（本仓）
-```
-
-### 能力
-
-- **计算发现** — 自动探测可用计算节点
-- **算力聚合** — 统一资源视图 (CPU/GPU/内存)
-- **调度分配** — 基于负载和优先级的任务分配
-- **Worker 管理** — 生命周期 + 心跳 + 故障恢复
-
-## Dependencies
-
-- Python >=3.10, uv
-
-## Testing
+## Commands
 
 ```bash
 uv run pytest tests/ -q
+uv run python -m compute_mesh --help
 ```
+
+## Key Files
+
+```
+src/compute_mesh/
+tests/
+pyproject.toml
+```
+
+## Always Do
+
+- 改动前读相关源码与测试；跑项目本地测试。
+- 新增/修改 SSOT 类文件后同步引用与索引。
+- 保持文档 frontmatter 的 `last_updated` 与实际一致。
+
+## Never Do
+
+- 不提交密钥/个人身份/绝对本机路径（用环境变量或 `~`）。
+- 不绕过 git hooks（`--no-verify` 等）；钩子失败修根因。
+- 不硬编码易变事实（端口、健康数值、计数）到文档。
+
+## Resources
+
+- [README.md](README.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
