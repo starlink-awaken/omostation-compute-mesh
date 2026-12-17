@@ -17,6 +17,9 @@ last-reviewed: 2026-12-16
 
 > L1 · eCOS 算力网格 —— 算力发现、聚合、调度与 Worker 管理。
 
+
+> 📖 **上手**：[`docs/GUIDE.md`](docs/GUIDE.md) · ▶️ **可运行示例**：[`examples/`](examples/)
+
 ## What It Owns
 
 L1 运行时基础设施的算力抽象层：
